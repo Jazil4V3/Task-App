@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Manager - Manage Your Tasks Efficiently</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Auth Container (Login/Register) -->
+    <div id="authContainer" class="auth-container active">
+      <div class="auth-wrapper">
+        <div class="auth-card">
+          <div class="auth-header">
+            <h1>Task Manager</h1>
+            <p>Organize your work efficiently</p>
+          </div>
+
+          <!-- Login Form -->
+          <form id="loginForm" class="auth-form active">
+            <h2>Welcome Back</h2>
+            <div class="form-group">
+              <label for="loginUsername">Username</label>
+              <input
+                type="text"
+                id="loginUsername"
+                placeholder="Enter your username"
+                required
+              />
+              <span class="error-message" id="loginUsernameError"></span>
+            </div>
+            <div class="form-group">
+              <label for="loginPassword">Password</label>
+              <input
+                type="password"
+                id="loginPassword"
+                placeholder="Enter your password"
+                required
+              />
+              <span class="error-message" id="loginPasswordError"></span>
+            </div>
+            <button type="submit" class="btn btn-primary">Sign In</button>
+            <p class="form-toggle">
+              Don't have an account? <a href="#" id="toggleRegister">Sign up</a>
+            </p>
+            <div id="loginMessage" class="message"></div>
+          </form>
+
+          <!-- Register Form -->
+          <form id="registerForm" class="auth-form">
+            <h2>Create Account</h2>
+            <div class="form-group">
+              <label for="regUsername">Username</label>
+              <input
+                type="text"
+                id="regUsername"
+                placeholder="Choose a username"
+                required
+              />
+              <span class="error-message" id="regUsernameError"></span>
+            </div>
+            <div class="form-group">
+              <label for="regPassword">Password</label>
+              <input
+                type="password"
+                id="regPassword"
+                placeholder="Create a password"
+                required
+              />
+              <span class="error-message" id="regPasswordError"></span>
+            </div>
+            <div class="form-group">
+              <label for="regConfirmPassword">Confirm Password</label>
+              <input
+                type="password"
+                id="regConfirmPassword"
+                placeholder="Confirm your password"
+                required
+              />
+              <span class="error-message" id="regConfirmPasswordError"></span>
+            </div>
+            <button type="submit" class="btn btn-primary">Sign Up</button>
+            <p class="form-toggle">
+              Already have an account? <a href="#" id="toggleLogin">Sign in</a>
+            </p>
+            <div id="registerMessage" class="message"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dashboard Container -->
+    <div id="dashboardContainer" class="dashboard-container">
+      <!-- Navbar -->
+      <nav class="navbar">
+        <div class="navbar-content">
+          <div class="navbar-brand">
+            <h1>📋 Task Manager</h1>
+          </div>
+          <div class="navbar-user">
+            <span id="currentUser" class="user-name"></span>
+            <button id="logoutBtn" class="btn btn-secondary">Logout</button>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Main Content -->
+      <div class="dashboard-content">
+        <div class="dashboard-wrapper">
+          <!-- Add Task Section -->
+          <section class="add-task-section">
+            <div class="section-header">
+              <h2>📝 Add New Task</h2>
+              <p>Create a new task to stay organized</p>
+            </div>
+            <form id="addTaskForm" class="task-form">
+              <div class="form-group">
+                <label for="taskInput">Task Description</label>
+                <textarea
+                  id="taskInput"
+                  placeholder="Enter your task..."
+                  required
+                  rows="3"
+                ></textarea>
+                <span class="error-message" id="taskError"></span>
+              </div>
+              <button type="submit" class="btn btn-primary btn-large">
+                <span>➕ Add Task</span>
+              </button>
+              <div id="addTaskMessage" class="message"></div>
+            </form>
+          </section>
+
+          <!-- Tasks List Section -->
+          <section class="tasks-section">
+            <div class="section-header">
+              <h2>📚 Your Tasks</h2>
+              <div class="task-stats">
+                <span id="taskCount" class="stat-badge">0 tasks</span>
+              </div>
+            </div>
+
+            <div id="tasksContainer" class="tasks-list">
+              <div class="empty-state">
+                <div class="empty-icon">📭</div>
+                <p>No tasks yet. Create one to get started!</p>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="spinner"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
